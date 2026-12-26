@@ -38,3 +38,5 @@ Enforce **PCI DSS v4.0.1 Requirements 6.4.3 & 11.6.1** directly inside Cursor, W
 
 ## 2027 PCI DSS 4.0.1 Quick Reference
 - Free Public Checklist (Req 6.4.3 & 11.6.1): [PCI DSS 4.0.1 Script Inventory & SRI Checklist Gist](https://gist.github.com/xiaomo945/435f10644398751885692958a1fea8b9) | [All 22 Q1 Compliance Checklists](https://gist.github.com/xiaomo945/1f9313d6413dcced0ee33b0f5e3bfce5)
+
+- **Study #18 (2027 PCI DSS 4.0.1 Req 6.4.3 Empirical Audit)**: [Open Audit Findings Gist](https://gist.github.com/xiaomo945/393d3f7187b3eb19f0e473b3b6255347) · [Zero-Upload PCI Script Auditor](https://tryouraitools.com/tools/pci-dss-script-auditor/) · [Req 6.4.3 Script Inventory Generator](https://tryouraitools.com/tools/pci-643-script-inventory-generator/)
