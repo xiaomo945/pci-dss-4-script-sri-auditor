@@ -1,5 +1,5 @@
 name: 'PCI DSS 4.0.1 Script Inventory & SRI Auditor'
-description: 'Audit Next.js, React, Shopify Liquid & HTML payment pages in CI/CD for PCI DSS 4.0.1 Req 6.4.3 missing SRI hashes, unsafe CSP, and Req 11.6.1 script injection.'
+description: 'Audit checkout HTML/JSX/Liquid for PCI DSS 4.0.1 Req 6.4.3 SRI, unsafe CSP & script injection.'
 branding:
   icon: 'shield'
   color: 'red'
