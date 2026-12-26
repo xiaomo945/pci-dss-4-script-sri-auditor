@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.3 (2026-12-26)
+- Upgraded StatusBar click into an interactive PCI DSS 4.0.1 Auto-Fix Webview Panel (`createWebviewPanel`) featuring CSS-blurred QSA Script Inventory & SRI fix preview, 1-click live compliance check (`einvoice-api.tryouraitools.com`), `$9` 30d Starter / `$49` 90d Team Pass (`prod_1CENIyBiLdpYRZkObnGTce`), and inline `ch_...` license activation.
+
 ## 1.0.2 (2026-12-26)
 - Added lazy `onLanguage` triggers (`html`, `javascriptreact`, `typescriptreact`, `liquid`), standalone active-file fallback on `onDidOpenTextDocument` / `onDidChangeActiveTextEditor`, and a StatusBar interactive QuickPick with Markdown SRI fix preview & Creem starter options.
 

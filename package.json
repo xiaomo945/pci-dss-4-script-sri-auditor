@@ -2,7 +2,7 @@
   "name": "pci-dss-4-script-sri-auditor",
   "displayName": "PCI DSS v4.0.1 Script & SRI Guard (6.4.3)",
   "description": "Local zero-upload scanner for PCI DSS v4.0.1 Req 6.4.3 & 11.6.1: catches missing SRI integrity, unsafe CSP & dynamic scripts, and exports QSA CSV/SARIF.",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "publisher": "flyinghippo",
   "license": "MIT",
   "repository": {
