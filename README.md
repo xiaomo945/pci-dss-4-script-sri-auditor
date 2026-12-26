@@ -33,3 +33,6 @@ Enforce **PCI DSS v4.0.1 Requirements 6.4.3 & 11.6.1** directly inside Cursor, W
 
 ## Related Compliance Toolkits
 - **Full 2027 Developer & Compliance Toolkit Catalog**: [tryouraitools.com/kit/](https://tryouraitools.com/kit/?utm_source=openvsx&utm_medium=ext&utm_campaign=pci_dss_sri)
+
+## 2027 PCI DSS 4.0.1 Quick Reference
+- Free Public Checklist (Req 6.4.3 & 11.6.1): [PCI DSS 4.0.1 Script Inventory & SRI Checklist Gist](https://gist.github.com/xiaomo945/435f10644398751885692958a1fea8b9) | [All 22 Q1 Compliance Checklists](https://gist.github.com/xiaomo945/1f9313d6413dcced0ee33b0f5e3bfce5)
