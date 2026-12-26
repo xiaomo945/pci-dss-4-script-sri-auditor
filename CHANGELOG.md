@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.1 (2026-12-26)
+- Replaced `onStartupFinished` with lazy `workspaceContains` (`package.json`, `*.html`, `*.liquid`, `next.config.*`) and command/view activation triggers for faster IDE boot with live status bar risk count.
+
 ## 1.0.0 (2026-12-26)
 - Initial Open VSX, VS Code Marketplace, and GitHub Action release for PCI DSS 4.0.1 Requirements 6.4.3 & 11.6.1.
 - Zero-upload scanner for `.html`, `.jsx`, `.tsx`, `.liquid`, `.vue`, `.astro`, `_headers`, `vercel.json`, `netlify.toml`, and `next.config.*`.
