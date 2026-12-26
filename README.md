@@ -1,0 +1,31 @@
+# PCI DSS v4.0.1 Script & SRI Guard (Req 6.4.3 / 11.6.1)
+
+Enforce **PCI DSS v4.0.1 Requirements 6.4.3 & 11.6.1** directly inside Cursor, Windsurf, VSCodium, and VS Code with **100% local zero-upload static scanning** across Next.js, React, Shopify Liquid, and HTML checkout templates. Company card friendly: instant Creem PDF/VAT receipt for 60-second expense reimbursement.
+
+> **Free Local IDE Scanner + Live Web SRI Hash Generator & QSA Compliance Packs:**
+> - **Live Web PCI DSS Script & SRI Auditor**: [tryouraitools.com/tools/pci-dss-script-auditor/](https://tryouraitools.com/tools/pci-dss-script-auditor/?utm_source=openvsx&utm_medium=ext&utm_campaign=pci_dss_sri)
+> - **2027 Compliance Starter Pack ($9 via Creem)**: [Get $9 Starter Pack](https://www.creem.io/product/prod_4PLpRylHKkJvatLkeJQiUX)
+> - **PCI DSS 4.0.1 Pro QSA Evidence Vault**: [Get PCI Pro Pack via Creem](https://www.creem.io/product/prod_2Oaib9RkwYpwhOUO06TVJt)
+> - **30-Day Compliance API Starter Pass ($9 via Creem)**: [Get $9 API Starter Pass](https://www.creem.io/product/prod_2yrRHr0OZdowtBmDmryynL)
+> - **Company Card Friendly**: Instant PDF/VAT receipt via Creem for 60-second expense reimbursement (run `PCI DSS 4.0.1: Copy Manager Expense Note` in Command Palette).
+
+| Capability | Free Local IDE & CI Action | Pro QSA Packs & Web Auditor |
+| :--- | :---: | :---: |
+| External `<script>` inventory + missing `integrity="sha384-..."` SRI detection (Req 6.4.3) | Unlimited | Unlimited |
+| Plaintext `http://` scripts, missing `crossorigin`, inline scripts without CSP `nonce=` | Unlimited | Unlimited |
+| Unsafe CSP (`'unsafe-inline'`, `'unsafe-eval'`, `script-src *`) & Req 11.6.1 dynamic script injection | Unlimited | Unlimited |
+| Inline CodeLens on flagged lines + CSV script inventory + SARIF 2.1.0 export | Unlimited | Unlimited |
+| Full QSA written-justification templates, live SRI generator & compliance evidence vault | - | Included ($9+ Creem) |
+
+## Companion GitHub Action (Free CI Req 6.4.3 Gate)
+
+```yaml
+- uses: xiaomo945/pci-dss-4-script-sri-auditor@v1
+  with:
+    working-directory: '.'
+    sarif-output: '.pci-dss-audit/report.sarif.json'
+    csv-output: '.pci-dss-audit/script-inventory.csv'
+```
+
+## Related Compliance Toolkits
+- **Full 2027 Developer & Compliance Toolkit Catalog**: [tryouraitools.com/kit/](https://tryouraitools.com/kit/?utm_source=openvsx&utm_medium=ext&utm_campaign=pci_dss_sri)

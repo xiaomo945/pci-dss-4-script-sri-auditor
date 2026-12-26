@@ -1,0 +1,37 @@
+name: 'PCI DSS 4.0.1 Script Inventory & SRI Auditor'
+description: 'Audit Next.js, React, Shopify Liquid & HTML payment pages in CI/CD for PCI DSS 4.0.1 Req 6.4.3 missing SRI hashes, unsafe CSP, and Req 11.6.1 script injection.'
+branding:
+  icon: 'shield'
+  color: 'red'
+inputs:
+  working-directory:
+    description: 'Directory to scan for HTML/JSX/TSX/Liquid checkout templates and CSP configs'
+    required: false
+    default: '.'
+  sarif-output:
+    description: 'Optional output path for SARIF 2.1.0 report'
+    required: false
+    default: ''
+  csv-output:
+    description: 'Optional output path for Req 6.4.3 script-inventory.csv'
+    required: false
+    default: ''
+runs:
+  using: 'composite'
+  steps:
+    - name: Run PCI DSS 4.0.1 Script & SRI Auditor
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        INPUT_WORKING_DIR: ${{ inputs.working-directory }}
+        INPUT_SARIF_OUTPUT: ${{ inputs.sarif-output }}
+        INPUT_CSV_OUTPUT: ${{ inputs.csv-output }}
+      run: |
+        ARGS=(--dir "$INPUT_WORKING_DIR")
+        if [ -n "$INPUT_SARIF_OUTPUT" ]; then
+          ARGS+=(--sarif "$INPUT_SARIF_OUTPUT")
+        fi
+        if [ -n "$INPUT_CSV_OUTPUT" ]; then
+          ARGS+=(--csv "$INPUT_CSV_OUTPUT")
+        fi
+        node "$ACTION_PATH/src/cli.js" "${ARGS[@]}"

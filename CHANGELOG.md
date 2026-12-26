@@ -1,0 +1,6 @@
+# Changelog
+
+## 1.0.0 (2026-12-26)
+- Initial Open VSX, VS Code Marketplace, and GitHub Action release for PCI DSS 4.0.1 Requirements 6.4.3 & 11.6.1.
+- Zero-upload scanner for `.html`, `.jsx`, `.tsx`, `.liquid`, `.vue`, `.astro`, `_headers`, `vercel.json`, `netlify.toml`, and `next.config.*`.
+- Includes Inline CodeLens above flagged script/CSP lines, Req 6.4.3 CSV script inventory + SARIF 2.1.0 export, and 1-click `Copy Manager Expense Note` for company card PDF/VAT receipt reimbursement.

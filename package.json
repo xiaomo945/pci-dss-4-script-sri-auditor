@@ -1,0 +1,84 @@
+{
+  "name": "pci-dss-4-script-sri-auditor",
+  "displayName": "PCI DSS v4.0.1 Script & SRI Guard (6.4.3)",
+  "description": "Local zero-upload scanner for PCI DSS v4.0.1 Req 6.4.3 & 11.6.1 in Next.js, React, Shopify Liquid & HTML checkout templates: flags missing SRI integrity, unsafe CSP, dynamic script injection & exports QSA CSV/SARIF.",
+  "version": "1.0.0",
+  "publisher": "flyinghippo",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xiaomo945/pci-dss-4-script-sri-auditor.git"
+  },
+  "homepage": "https://tryouraitools.com/tools/pci-dss-script-auditor/?utm_source=openvsx&utm_medium=ext&utm_campaign=pci_dss_sri",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "pci-dss",
+    "pci-dss-4",
+    "req-6-4-3",
+    "req-11-6-1",
+    "script-inventory",
+    "sri",
+    "csp",
+    "content-security-policy",
+    "checkout-security",
+    "payment-security",
+    "qsa-audit",
+    "shopify-checkout",
+    "sarif",
+    "ecommerce-security",
+    "devsecops"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./src/extension.js",
+  "scripts": {
+    "test": "node --test tests/auditor.test.mjs",
+    "package": "node scripts/build-vsix.mjs",
+    "lint:cli": "node src/cli.js"
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "pci-dss-4-script-sri-auditor",
+          "title": "PCI DSS 4.0.1 SRI Auditor",
+          "icon": "media/sidebar-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "pci-dss-4-script-sri-auditor": [
+        {
+          "id": "pciDssAuditorView",
+          "name": "PCI 6.4.3 Script Inventory & Risks"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "pciDssAuditor.scanWorkspace",
+        "title": "PCI DSS 4.0.1: Scan Checkout Scripts & SRI (Free Local)"
+      },
+      {
+        "command": "pciDssAuditor.exportAuditPack",
+        "title": "PCI DSS 4.0.1: Export Script Inventory CSV, SARIF & QSA Report"
+      },
+      {
+        "command": "pciDssAuditor.openWebAuditor",
+        "title": "PCI DSS 4.0.1: Open Live Web Script Auditor & Pro QSA Pack"
+      },
+      {
+        "command": "pciDssAuditor.copyExpenseNote",
+        "title": "PCI DSS 4.0.1: Copy Manager Expense Note (Company Card / VAT Receipt)"
+      }
+    ]
+  }
+}
