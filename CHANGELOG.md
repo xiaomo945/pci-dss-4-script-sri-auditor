@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.2 (2026-12-26)
+- Added lazy `onLanguage` triggers (`html`, `javascriptreact`, `typescriptreact`, `liquid`), standalone active-file fallback on `onDidOpenTextDocument` / `onDidChangeActiveTextEditor`, and a StatusBar interactive QuickPick with Markdown SRI fix preview & Creem starter options.
+
 ## 1.0.1 (2026-12-26)
 - Replaced `onStartupFinished` with lazy `workspaceContains` (`package.json`, `*.html`, `*.liquid`, `next.config.*`) and command/view activation triggers for faster IDE boot with live status bar risk count.
 

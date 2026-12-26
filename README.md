@@ -1,5 +1,7 @@
 # PCI DSS v4.0.1 Script & SRI Guard (Req 6.4.3 / 11.6.1)
 
+![PCI DSS v4.0.1 Script & SRI Guard Preview](https://raw.githubusercontent.com/xiaomo945/pci-dss-4-script-sri-auditor/main/media/pci-dss-sri-auditor-readme-1200x627.png)
+
 - **Install on Open VSX (Cursor / Windsurf / VSCodium)**: [open-vsx.org/extension/flyinghippo/pci-dss-4-script-sri-auditor](https://open-vsx.org/extension/flyinghippo/pci-dss-4-script-sri-auditor)
 - **GitHub Marketplace Action**: [github.com/marketplace/actions/pci-dss-4-0-1-script-inventory-sri-auditor](https://github.com/marketplace/actions/pci-dss-4-0-1-script-inventory-sri-auditor)
 - **Free Companion Web Tool**: [tryouraitools.com/tools/pci-dss-script-auditor/](https://tryouraitools.com/tools/pci-dss-script-auditor/?utm_source=github&utm_medium=readme&utm_campaign=pci_dss_sri)

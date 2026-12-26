@@ -1,8 +1,8 @@
 {
   "name": "pci-dss-4-script-sri-auditor",
   "displayName": "PCI DSS v4.0.1 Script & SRI Guard (6.4.3)",
-  "description": "Local zero-upload scanner for PCI DSS v4.0.1 Req 6.4.3 & 11.6.1 in Next.js, React, Shopify Liquid & HTML checkout templates: flags missing SRI integrity, unsafe CSP, dynamic script injection & exports QSA CSV/SARIF.",
-  "version": "1.0.1",
+  "description": "Local zero-upload scanner for PCI DSS v4.0.1 Req 6.4.3 & 11.6.1: catches missing SRI integrity, unsafe CSP & dynamic scripts, and exports QSA CSV/SARIF.",
+  "version": "1.0.2",
   "publisher": "flyinghippo",
   "license": "MIT",
   "repository": {
@@ -23,17 +23,12 @@
     "pci-dss-4",
     "req-6-4-3",
     "req-11-6-1",
-    "script-inventory",
     "sri",
-    "csp",
     "content-security-policy",
     "checkout-security",
-    "payment-security",
-    "qsa-audit",
     "shopify-checkout",
-    "sarif",
-    "ecommerce-security",
-    "devsecops"
+    "qsa-audit",
+    "sarif"
   ],
   "activationEvents": [
     "onCommand:pciDssAuditor.scanWorkspace",
@@ -41,6 +36,10 @@
     "onCommand:pciDssAuditor.openWebAuditor",
     "onCommand:pciDssAuditor.copyExpenseNote",
     "onView:pciDssAuditorView",
+    "onLanguage:html",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescriptreact",
+    "onLanguage:liquid",
     "workspaceContains:**/package.json",
     "workspaceContains:**/*.html",
     "workspaceContains:**/*.liquid",

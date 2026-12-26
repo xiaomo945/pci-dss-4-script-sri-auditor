@@ -256,7 +256,7 @@ function activate(context) {
     const m = audit.metrics;
     const errs = m.criticalCount + m.highCount;
     if (errs > 0) {
-      statusBar.text = `$(warning) PCI 6.4.3: ${errs} Risk${errs === 1 ? '' : 's'}`;
+      statusBar.text = `$(warning) PCI 6.4.3: ${errs} Risk${errs === 1 ? '' : 's'} (Fix)`;
       statusBar.backgroundColor = new vscode.ThemeColor('statusBarItem.warningBackground');
     } else if (m.totalScripts > 0) {
       statusBar.text = `$(shield) PCI 6.4.3: ${m.totalScripts} Script${m.totalScripts === 1 ? '' : 's'} OK`;
@@ -270,7 +270,18 @@ function activate(context) {
   async function runScan() {
     const folders = vscode.workspace.workspaceFolders || [];
     const root = folders[0]?.uri?.fsPath || '';
-    const audit = root ? scanWorkspace(root) : summarizeAudit([], [], []);
+    let audit;
+    if (root) {
+      audit = scanWorkspace(root);
+    } else {
+      const activeDoc = vscode.window.activeTextEditor?.document;
+      if (activeDoc && activeDoc.uri.scheme === 'file' && isSupportedFile(activeDoc.uri.fsPath)) {
+        const res = scanFileContent(activeDoc.uri.fsPath, activeDoc.getText());
+        audit = summarizeAudit([activeDoc.uri.fsPath], res.inventory, res.findings);
+      } else {
+        audit = summarizeAudit([], [], []);
+      }
+    }
     publishDiagnostics(diagnostics, audit);
     treeProvider.refresh(audit);
     updateStatusBar(audit);
@@ -282,13 +293,60 @@ function activate(context) {
     vscode.commands.registerCommand('pciDssAuditor.scanWorkspace', async () => {
       const { audit } = await runScan();
       const m = audit.metrics;
-      const buttons = m.criticalCount + m.highCount > 0 ? ['Export QSA Inventory / Fix SRI'] : [];
-      const pick = await vscode.window.showInformationMessage(
-        `PCI DSS 4.0.1 Audit: ${audit.scannedFiles.length} file(s), ${m.externalScripts} external script(s) | ${m.criticalCount} CRIT, ${m.highCount} HIGH, ${m.warnCount} WARN.`,
-        ...buttons,
-      );
-      if (pick === 'Export QSA Inventory / Fix SRI') {
-        await showWebAndPacksPicker();
+      const totalRisks = m.criticalCount + m.highCount + m.warnCount;
+      if (totalRisks > 0) {
+        const pick = await vscode.window.showQuickPick(
+          [
+            {
+              label: '$(eye) Preview PCI 6.4.3 Fix & SRI Audit Report (.md)',
+              description: `${m.criticalCount} CRIT, ${m.highCount} HIGH, ${m.warnCount} WARN across ${m.externalScripts} script(s)`,
+              action: 'preview',
+            },
+            {
+              label: '$(file-code) Export QSA Script Inventory CSV + SARIF 2.1.0',
+              description: 'Writes .pci-dss-audit/ files in workspace for QSA sign-off',
+              action: 'export',
+            },
+            {
+              label: '$(globe) Live Web PCI DSS 4.0.1 SRI Hash Generator (Free)',
+              description: 'Compute SHA-384 integrity & CSP headers on tryouraitools.com',
+              url: WEB_AUDITOR_UTM_URL,
+            },
+            {
+              label: '$(pass) 2027 Compliance Starter Kit - $9 (Creem PDF/VAT Receipt)',
+              description: 'Company card friendly starter pack & QSA checklists',
+              url: CREEM_STARTER_9_URL,
+            },
+            {
+              label: '$(shield) PCI DSS 4.0.1 Pro Evidence Pack (Creem)',
+              description: 'Req 6.4.3 / 11.6.1 authorization & tamper evidence vault',
+              url: CREEM_PCI_PRO_URL,
+            },
+            {
+              label: '$(note) Copy Manager Expense Note (60s Reimbursement)',
+              description: 'Company card approval wording + Creem PDF/VAT receipt',
+              action: 'expense',
+            },
+          ],
+          { placeHolder: `PCI DSS 4.0.1: ${totalRisks} gap(s) found - Preview SRI fixes or export QSA pack` },
+        );
+        if (pick?.action === 'preview') {
+          const doc = await vscode.workspace.openTextDocument({
+            language: 'markdown',
+            content: buildAuditMarkdownReport(audit),
+          });
+          await vscode.window.showTextDocument(doc, vscode.ViewColumn.Beside);
+        } else if (pick?.action === 'export') {
+          await vscode.commands.executeCommand('pciDssAuditor.exportAuditPack');
+        } else if (pick?.action === 'expense') {
+          await vscode.commands.executeCommand('pciDssAuditor.copyExpenseNote');
+        } else if (pick?.url) {
+          vscode.env.openExternal(vscode.Uri.parse(pick.url));
+        }
+      } else {
+        vscode.window.showInformationMessage(
+          `PCI DSS 4.0.1 Audit: ${audit.scannedFiles.length} file(s), ${m.externalScripts} external script(s) | 0 risks.`,
+        );
       }
       if (audit.scannedFiles.length > 0) maybePromptForReview(context);
     }),
@@ -315,6 +373,12 @@ function activate(context) {
   );
 
   context.subscriptions.push(
+    vscode.workspace.onDidOpenTextDocument((doc) => {
+      if (isSupportedFile(doc.uri.fsPath)) runScan();
+    }),
+    vscode.window.onDidChangeActiveTextEditor((ed) => {
+      if (ed?.document && isSupportedFile(ed.document.uri.fsPath)) runScan();
+    }),
     vscode.workspace.onDidSaveTextDocument((doc) => {
       if (isSupportedFile(doc.uri.fsPath)) {
         const res = scanFileContent(doc.uri.fsPath, doc.getText());
