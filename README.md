@@ -10,7 +10,7 @@
 Enforce **PCI DSS v4.0.1 Requirements 6.4.3 & 11.6.1** directly inside Cursor, Windsurf, VSCodium, and VS Code with **100% local zero-upload static scanning** across Next.js, React, Shopify Liquid, and HTML checkout templates. Company card friendly: instant Creem PDF/VAT receipt for 60-second expense reimbursement.
 
 > **Free Local IDE Scanner + Live Web SRI Hash Generator & QSA Compliance Packs:**
-> - **Live Web PCI DSS Script & SRI Auditor**: [tryouraitools.com/tools/pci-dss-script-auditor/](https://tryouraitools.com/tools/pci-dss-script-auditor/?utm_source=openvsx&utm_medium=ext&utm_campaign=pci_dss_sri)
+> - **Live Web PCI DSS Script & SRI Auditor**: [tryouraitools.com/tools/pci-dss-script-auditor/](https://tryouraitools.com/tools/pci-dss-script-auditor/?utm_source=github&utm_medium=readme&utm_campaign=pci_dss_sri)
 > - **2027 Compliance Starter Pack ($9 via Creem)**: [Get $9 Starter Pack](https://www.creem.io/product/prod_4PLpRylHKkJvatLkeJQiUX)
 > - **PCI DSS 4.0.1 Pro QSA Evidence Vault**: [Get PCI Pro Pack via Creem](https://www.creem.io/product/prod_2Oaib9RkwYpwhOUO06TVJt)
 > - **30-Day Compliance API Starter Pass ($9 via Creem)**: [Get $9 API Starter Pass](https://www.creem.io/product/prod_2yrRHr0OZdowtBmDmryynL)
@@ -24,6 +24,10 @@ Enforce **PCI DSS v4.0.1 Requirements 6.4.3 & 11.6.1** directly inside Cursor, W
 | Inline CodeLens on flagged lines + CSV script inventory + SARIF 2.1.0 export | Unlimited | Unlimited |
 | Full QSA written-justification templates, live SRI generator & compliance evidence vault | - | Included ($9+ Creem) |
 
+## Companion Web Auditor Preview (PCIGuard 4.0.1)
+
+![PCIGuard 4.0.1 Companion Web Auditor 30s Walkthrough](https://raw.githubusercontent.com/xiaomo945/pci-dss-4-script-sri-auditor/main/media/demo-30s.gif)
+
 ## Companion GitHub Action (Free CI Req 6.4.3 Gate)
 
 ```yaml
@@ -35,7 +39,7 @@ Enforce **PCI DSS v4.0.1 Requirements 6.4.3 & 11.6.1** directly inside Cursor, W
 ```
 
 ## Related Compliance Toolkits
-- **Full 2027 Developer & Compliance Toolkit Catalog**: [tryouraitools.com/kit/](https://tryouraitools.com/kit/?utm_source=openvsx&utm_medium=ext&utm_campaign=pci_dss_sri)
+- **Full 2027 Developer & Compliance Toolkit Catalog**: [tryouraitools.com/kit/](https://tryouraitools.com/kit/?utm_source=github&utm_medium=readme&utm_campaign=pci_dss_sri)
 
 ## 2027 PCI DSS 4.0.1 Quick Reference
 - Free Public Checklist (Req 6.4.3 & 11.6.1): [PCI DSS 4.0.1 Script Inventory & SRI Checklist Gist](https://gist.github.com/xiaomo945/435f10644398751885692958a1fea8b9) | [All 22 Q1 Compliance Checklists](https://gist.github.com/xiaomo945/1f9313d6413dcced0ee33b0f5e3bfce5)
