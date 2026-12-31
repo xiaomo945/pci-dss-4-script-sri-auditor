@@ -46,3 +46,7 @@ Enforce **PCI DSS v4.0.1 Requirements 6.4.3 & 11.6.1** directly inside Cursor, W
 
 - **Study #18 (2027 PCI DSS 4.0.1 Req 6.4.3 Empirical Audit)**: [Open Audit Findings Gist](https://gist.github.com/xiaomo945/393d3f7187b3eb19f0e473b3b6255347) · [Zero-Upload PCI Script Auditor](https://tryouraitools.com/tools/pci-dss-script-auditor/) · [Req 6.4.3 Script Inventory Generator](https://tryouraitools.com/tools/pci-643-script-inventory-generator/)
 - **Live Study #18 Canonical Report (PCI DSS 4.0.1 Req 6.4.3 SRI/CSP Audit)**: [Read Full Report](https://tryouraitools.com/research/pci-dss-643-client-side-script-sri-csp-audit-2027/)
+
+## Feedback & Reviews
+
+Found a real issue caught before CI/prod? Please [leave a quick review on VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=flyinghippo.pci-dss-4-script-sri-auditor&ssr=false#review-details) (or open a GitHub issue) so we can prioritize new checks.
