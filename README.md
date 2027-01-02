@@ -7,6 +7,11 @@
 - **GitHub Marketplace Action**: [github.com/marketplace/actions/pci-dss-4-0-1-script-inventory-sri-auditor](https://github.com/marketplace/actions/pci-dss-4-0-1-script-inventory-sri-auditor)
 - **Free Companion Web Tool**: [tryouraitools.com/tools/pci-dss-script-auditor/](https://tryouraitools.com/tools/pci-dss-script-auditor/?utm_source=github&utm_medium=readme&utm_campaign=pci_dss_sri)
 
+```bash
+code --install-extension flyinghippo.pci-dss-4-script-sri-auditor
+```
+
+
 Enforce **PCI DSS v4.0.1 Requirements 6.4.3 & 11.6.1** directly inside Cursor, Windsurf, VSCodium, and VS Code with **100% local zero-upload static scanning** across Next.js, React, Shopify Liquid, and HTML checkout templates. Company card friendly: instant Creem PDF/VAT receipt for 60-second expense reimbursement.
 
 > **Free Local IDE Scanner + Live Web SRI Hash Generator & QSA Compliance Packs:**
